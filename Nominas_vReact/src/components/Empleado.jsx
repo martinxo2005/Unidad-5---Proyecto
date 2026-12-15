@@ -1,10 +1,11 @@
 import { Link } from "react-router";
 
-export const Empleado = ({ empleado }) => {
+export const Empleado = ({ empleado, mostrarDni = true }) => {
   return (
     <li>
-      <b>{empleado.dni}</b> --- {empleado.nombre} | Sexo: {empleado.sexo} |
-      Categoría: {empleado.categoria} | Antigüedad: {empleado.anyos} años{" "}
+      {mostrarDni && <span>{empleado.dni} - </span>}
+      <strong>{empleado.nombre}</strong> ({empleado.sexo}) · Categoría{" "}
+      {empleado.categoria} · {empleado.anyos} años{" "}
       <Link to={`/empleados/${empleado.dni}`}>Ver ficha</Link>
     </li>
   );

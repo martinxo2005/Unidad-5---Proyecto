@@ -6,6 +6,16 @@ import ListaEmpleados from "./components/ListaEmpleados";
 import { listarEmpleados } from "./js/conexion";
 
 const CLAVE_CATEGORIA = "nominas.categoriaEmpleados";
+const NOMBRE_COOKIE_DNI = "nominas.mostrarDni";
+
+const leerCookieMostrarDni = () => {
+  const cookies = document.cookie.split("; ");
+  const encontrada = cookies.find((c) => c.startsWith(`${NOMBRE_COOKIE_DNI}=`));
+  if (!encontrada) {
+    return true; // Si no existe la cookie, se muestra por defecto
+  }
+  return encontrada.split("=")[1] !== "false";
+};
 
 const App = () => {
   const [empleados, setEmpleados] = useState([]);
@@ -14,6 +24,7 @@ const App = () => {
   const [categoria, setCategoria] = useState(() => {
     return localStorage.getItem(CLAVE_CATEGORIA) || "Todas";
   });
+  const [mostrarDni, setMostrarDni] = useState(() => leerCookieMostrarDni());
 
   const cargarDatos = async () => {
     setCargando(true);
@@ -36,6 +47,10 @@ const App = () => {
   useEffect(() => {
     localStorage.setItem(CLAVE_CATEGORIA, categoria);
   }, [categoria]);
+
+  useEffect(() => {
+    document.cookie = `${NOMBRE_COOKIE_DNI}=${mostrarDni}; path=/; max-age=31536000`;
+  }, [mostrarDni]);
 
   const restablecerFiltro = () => {
     setCategoria("Todas");
@@ -63,6 +78,8 @@ const App = () => {
               categoria={categoria}
               onCambiarCategoria={setCategoria}
               onRestablecerFiltro={restablecerFiltro}
+              mostrarDni={mostrarDni}
+              onCambiarMostrarDni={setMostrarDni}
             />
           }
         />
@@ -82,5 +99,3 @@ const App = () => {
 };
 
 export default App;
-
-//npx json-server@0.17.4 --watch db.json --port 3000 --id dni

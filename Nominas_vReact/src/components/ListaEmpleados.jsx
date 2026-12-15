@@ -8,6 +8,8 @@ const ListaEmpleados = ({
   categoria,
   onCambiarCategoria,
   onRestablecerFiltro,
+  mostrarDni = true,
+  onCambiarMostrarDni,
 }) => {
   const categorias = Array.from({ length: 10 }, (_, i) => i + 1);
 
@@ -31,6 +33,15 @@ const ListaEmpleados = ({
         <button type="button" onClick={onRestablecerFiltro}>
           Restablecer filtro
         </button>
+
+        <label style={{ marginLeft: "1rem" }}>
+          <input
+            type="checkbox"
+            checked={mostrarDni}
+            onChange={(e) => onCambiarMostrarDni(e.target.checked)}
+          />{" "}
+          Mostrar el DNI
+        </label>
       </div>
 
       <h3>Listado de Empleados</h3>
@@ -45,7 +56,11 @@ const ListaEmpleados = ({
       ) : (
         <ul>
           {empleados.map((empleado) => (
-            <Empleado key={empleado.dni} empleado={empleado} />
+            <Empleado
+              key={empleado.dni}
+              empleado={empleado}
+              mostrarDni={mostrarDni}
+            />
           ))}
         </ul>
       )}

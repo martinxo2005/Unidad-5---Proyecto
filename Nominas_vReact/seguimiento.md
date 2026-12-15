@@ -32,3 +32,32 @@
   * Abriendo `/empleados`, seleccionando una categoría en el desplegable y accediendo a «Ver ficha» de un empleado filtrado. Se verificó que la URL contiene su DNI, que los datos mostrados coinciden y que al pulsar «Volver al listado» se regresa a `/empleados` manteniendo el filtro seleccionado sin repetir peticiones `GET` al servidor. Se repitió la prueba con un segundo empleado.
 * **Qué queda pendiente:**
   * Nada pendiente de los requisitos de la sesión de hoy.
+
+
+## 15 de diciembre · Trabajo en clase
+
+* **Qué se ha hecho funcionar:**
+  * Se ha implementado la persistencia del filtro de categoría en `src/App.jsx` utilizando `localStorage` bajo la clave `nominas.categoriaEmpleados`.
+  * Se ha configurado la inicialización del estado `categoria` mediante una función en `useState` para recuperar la preferencia guardada al abrir la aplicación (asignando `Todas` si no existe valor previo) y sincronizando cada cambio mediante `useEffect` tanto al usar el selector como al pulsar «Restablecer filtro».
+  * Se ha revisado y corregido la estructura del punto de entrada (`index.html` en la raíz de `Nominas_vReact`) y la ejecución de los servidores de desarrollo (Vite y JSON Server).
+* **Cómo se ha comprobado:**
+  * Abriendo `/empleados`, seleccionando una categoría concreta y recargando la página (`F5`), verificando en las herramientas de desarrollador (`Application -> Local Storage`) que se guarda la clave `nominas.categoriaEmpleados` y que el listado aplica automáticamente el filtro al recibir los datos de JSON Server.
+  * Cambiando a una segunda categoría y recargando para comprobar que se actualiza la preferencia, y seleccionando finalmente `Todas` (y probando «Restablecer filtro») para confirmar que tras recargar vuelve a mostrarse la plantilla completa.
+* **Qué queda pendiente:**
+  * Nada pendiente de los requisitos de la sesión de hoy.
+
+
+
+## 15 de diciembre · Trabajo en casa
+
+*(Nota: Se me olvidó subir el seguimiento correspondiente a la sesión de clase de hoy, por lo que dejo aquí recogido tanto lo realizado en clase como lo completado en casa).*
+
+* **Qué se ha completado:**
+  * **Persistencia del filtro en `localStorage` (clase):** Se ha configurado en `src/App.jsx` el guardado y recuperación automática de la categoría seleccionada bajo la clave `nominas.categoriaEmpleados` mediante `useState` (con inicialización perezosa) y `useEffect`, devolviendo `Todas` cuando no existe preferencia previa. También se corrigió el punto de entrada `index.html` en la raíz de `Nominas_vReact`.
+  * **Preferencia de visualización del DNI mediante cookie (casa):** Se ha añadido el estado `mostrarDni` en `src/App.jsx` sincronizado con la cookie `nominas.mostrarDni` (`document.cookie`), mostrando el DNI por defecto cuando la cookie no existe.
+  * **Casilla «Mostrar el DNI» y enlace a ficha:** Se ha incorporado el `<input type="checkbox">` en `src/components/ListaEmpleados.jsx` y condicionado en `src/components/Empleado.jsx` el renderizado del campo `empleado.dni`, manteniendo siempre operativo el enlace `<Link to="/empleados/${empleado.dni}">Ver ficha</Link>` tanto si el DNI está visible como si está oculto.
+* **Cómo se ha comprobado:**
+  * **Navegación y persistencia de filtro:** Seleccionando una categoría concreta, entrando en «Ver ficha» de un empleado y pulsando «Volver al listado» se verificó que se conserva la selección, manteniéndose también tras recargar con `F5`. Al borrar la clave `nominas.categoriaEmpleados` desde `Application -> Local Storage` y recargar, el selector vuelve a `Todas`.
+  * **Comportamiento de la cookie:** Desmarcando «Mostrar el DNI» se comprobó en `Application -> Cookies` la creación de `nominas.mostrarDni=false`, la ocultación del DNI en el listado, el funcionamiento correcto de «Ver ficha» y la persistencia tras recargar. Al eliminar la cookie y recargar, el DNI vuelve a mostrarse por defecto.
+* **Qué queda pendiente:**
+  * Nada pendiente de los requisitos de la sesión de hoy.
