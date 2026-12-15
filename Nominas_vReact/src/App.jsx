@@ -5,11 +5,15 @@ import FichaEmpleado from "./components/FichaEmpleado";
 import ListaEmpleados from "./components/ListaEmpleados";
 import { listarEmpleados } from "./js/conexion";
 
+const CLAVE_CATEGORIA = "nominas.categoriaEmpleados";
+
 const App = () => {
   const [empleados, setEmpleados] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
-  const [categoria, setCategoria] = useState("Todas");
+  const [categoria, setCategoria] = useState(() => {
+    return localStorage.getItem(CLAVE_CATEGORIA) || "Todas";
+  });
 
   const cargarDatos = async () => {
     setCargando(true);
@@ -28,6 +32,10 @@ const App = () => {
   useEffect(() => {
     cargarDatos();
   }, []);
+
+  useEffect(() => {
+    localStorage.setItem(CLAVE_CATEGORIA, categoria);
+  }, [categoria]);
 
   const restablecerFiltro = () => {
     setCategoria("Todas");
@@ -74,3 +82,5 @@ const App = () => {
 };
 
 export default App;
+
+//npx json-server@0.17.4 --watch db.json --port 3000 --id dni
