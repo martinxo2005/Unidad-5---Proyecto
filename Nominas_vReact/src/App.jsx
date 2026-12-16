@@ -2,28 +2,23 @@ import { useEffect, useState } from "react";
 import { Navigate, Route, Routes } from "react-router";
 import { Cabecera } from "./components/Cabecera";
 import FichaEmpleado from "./components/FichaEmpleado";
+import FiltroEmpleado from "./components/FiltroEmpleado";
 import ListaEmpleados from "./components/ListaEmpleados";
 import { listarEmpleados } from "./js/conexion";
-
-const CLAVE_CATEGORIA = "nominas.categoriaEmpleados";
-const NOMBRE_COOKIE_DNI = "nominas.mostrarDni";
-
-const leerCookieMostrarDni = () => {
-  const cookies = document.cookie.split("; ");
-  const encontrada = cookies.find((c) => c.startsWith(`${NOMBRE_COOKIE_DNI}=`));
-  if (!encontrada) {
-    return true; // Si no existe la cookie, se muestra por defecto
-  }
-  return encontrada.split("=")[1] !== "false";
-};
+import {
+  guardarCookieMostrarDni,
+  leerCookieMostrarDni,
+} from "./js/utilesCookies";
+import {
+  guardarCategoria,
+  leerCategoriaGuardada,
+} from "./js/utilesLocalStorage";
 
 const App = () => {
   const [empleados, setEmpleados] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
-  const [categoria, setCategoria] = useState(() => {
-    return localStorage.getItem(CLAVE_CATEGORIA) || "Todas";
-  });
+  const [categoria, setCategoria] = useState(() => leerCategoriaGuardada());
   const [mostrarDni, setMostrarDni] = useState(() => leerCookieMostrarDni());
 
   const cargarDatos = async () => {
@@ -45,11 +40,11 @@ const App = () => {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem(CLAVE_CATEGORIA, categoria);
+    guardarCategoria(categoria);
   }, [categoria]);
 
   useEffect(() => {
-    document.cookie = `${NOMBRE_COOKIE_DNI}=${mostrarDni}; path=/; max-age=31536000`;
+    guardarCookieMostrarDni(mostrarDni);
   }, [mostrarDni]);
 
   const restablecerFiltro = () => {
@@ -70,17 +65,22 @@ const App = () => {
         <Route
           path="/empleados"
           element={
-            <ListaEmpleados
-              empleados={empleadosVisibles}
-              totalEmpleados={empleados.length}
-              cargando={cargando}
-              error={error}
-              categoria={categoria}
-              onCambiarCategoria={setCategoria}
-              onRestablecerFiltro={restablecerFiltro}
-              mostrarDni={mostrarDni}
-              onCambiarMostrarDni={setMostrarDni}
-            />
+            <>
+              <FiltroEmpleado
+                categoria={categoria}
+                onCambiarCategoria={setCategoria}
+                onRestablecerFiltro={restablecerFiltro}
+                mostrarDni={mostrarDni}
+                onCambiarMostrarDni={setMostrarDni}
+              />
+              <ListaEmpleados
+                empleados={empleadosVisibles}
+                totalEmpleados={empleados.length}
+                cargando={cargando}
+                error={error}
+                mostrarDni={mostrarDni}
+              />
+            </>
           }
         />
         <Route

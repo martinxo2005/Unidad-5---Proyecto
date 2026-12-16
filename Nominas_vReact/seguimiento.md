@@ -61,3 +61,41 @@
   * **Comportamiento de la cookie:** Desmarcando «Mostrar el DNI» se comprobó en `Application -> Cookies` la creación de `nominas.mostrarDni=false`, la ocultación del DNI en el listado, el funcionamiento correcto de «Ver ficha» y la persistencia tras recargar. Al eliminar la cookie y recargar, el DNI vuelve a mostrarse por defecto.
 * **Qué queda pendiente:**
   * Nada pendiente de los requisitos de la sesión de hoy.
+  
+<!-- 
+  Tras hablar hpoy en clase con el profesor Bruno he tenido que cambiar 3 errores visibles que 
+  no estaban correctos : 
+
+    He tenido cambiar en App jsx la función que no está dentro de app al principio del ocmponente debajo de los import: 
+
+  < const leerCookieMostrarDni = () => { 
+  const cookies = document.cookie.split("; ");
+  const encontrada = cookies.find((c) => c.startsWith(`${NOMBRE_COOKIE_DNI}=`));
+  if (!encontrada) {
+    return true; // Si no existe la cookie, se muestra por defecto
+  }
+  return encontrada.split("=")[1] !== "false";
+  }
+
+    Me ha pedido que lo cambie a un componente en la carpeta js ya que ese codigo es solo javascript 
+    con un nombre como utiles cookies 
+
+
+
+    Luego me ha pedido que  cambie en ListaEmpleado.jsx que cambie esta función a un nuevo componente
+    que cree yo llamado filtroEmpleado.jsx o algo así pq teiene que ser un componente independiente.
+
+
+
+
+    Y por último me ha pedido que cambiara en FichaEmpleado.jsx los return y que meta la estructura de control del primer return y que lo junte con el segundo return solo formando un return que lleve todo. -->
+
+## 16 de diciembre · Trabajo en clase (Correcciones)
+
+* **Cambios realizados tras la revisión con el profesor:**
+  * **Extracción de utilidades de cookies (`src/js/utilesCookies.js`):** Se ha movido la constante `NOMBRE_COOKIE_DNI` y la lógica JavaScript de lectura y escritura de la cookie `nominas.mostrarDni` fuera de `src/App.jsx` a un módulo independiente dentro de `src/js/`.
+  * **Extracción de utilidades de `localStorage` (`src/js/utilesLocalStorage.js`):** Se ha movido también la constante `CLAVE_CATEGORIA` (`nominas.categoriaEmpleados`) y las funciones de lectura y guardado en `localStorage` fuera de `src/App.jsx` a un módulo propio en `src/js/`, dejando el componente `App` libre de declaraciones externas.
+  * **Componente independiente de filtrado (`src/components/FiltroEmpleado.jsx`):** Se ha separado el selector de categoría, el botón «Restablecer filtro» y la casilla «Mostrar el DNI» de `ListaEmpleados.jsx` a su propio componente reutilizable.
+  * **Unificación de retorno en `src/components/FichaEmpleado.jsx`:** Se han agrupado las comprobaciones de estado (`cargando`, `error`, `!empleado` y ficha válida) dentro de un único bloque `return` mediante renderizado condicional.
+* **Cómo se ha comprobado:**
+  * Verificando en el navegador y en las DevTools (`Application -> Local Storage` y `Cookies`) que el filtrado por categoría, el restablecimiento, la persistencia de preferencias y la navegación entre `/empleados` y `/empleados/:dni` (incluyendo DNI inexistente y servidor detenido) siguen funcionando exactamente igual tras la refactorización.
