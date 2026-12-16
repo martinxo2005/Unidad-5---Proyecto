@@ -4,7 +4,7 @@ import { Cabecera } from "./components/Cabecera";
 import FichaEmpleado from "./components/FichaEmpleado";
 import FiltroEmpleado from "./components/FiltroEmpleado";
 import ListaEmpleados from "./components/ListaEmpleados";
-import { listarEmpleados } from "./js/conexion";
+import { listarEmpleados, listarNominas } from "./js/conexion";
 import {
   guardarCookieMostrarDni,
   leerCookieMostrarDni,
@@ -18,6 +18,11 @@ const App = () => {
   const [empleados, setEmpleados] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
+
+  const [nominas, setNominas] = useState([]);
+  const [cargandoNominas, setCargandoNominas] = useState(true);
+  const [errorNominas, setErrorNominas] = useState("");
+
   const [categoria, setCategoria] = useState(() => leerCategoriaGuardada());
   const [mostrarDni, setMostrarDni] = useState(() => leerCookieMostrarDni());
 
@@ -35,8 +40,23 @@ const App = () => {
     }
   };
 
+  const cargarNominas = async () => {
+    setCargandoNominas(true);
+    setErrorNominas("");
+    try {
+      const datos = await listarNominas();
+      setNominas(datos);
+    } catch (err) {
+      setErrorNominas(err.message);
+      setNominas([]);
+    } finally {
+      setCargandoNominas(false);
+    }
+  };
+
   useEffect(() => {
     cargarDatos();
+    cargarNominas();
   }, []);
 
   useEffect(() => {
@@ -90,6 +110,9 @@ const App = () => {
               empleados={empleados}
               cargando={cargando}
               error={error}
+              nominas={nominas}
+              cargandoNominas={cargandoNominas}
+              errorNominas={errorNominas}
             />
           }
         />

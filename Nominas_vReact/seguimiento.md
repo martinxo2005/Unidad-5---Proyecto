@@ -99,3 +99,18 @@
   * **Unificación de retorno en `src/components/FichaEmpleado.jsx`:** Se han agrupado las comprobaciones de estado (`cargando`, `error`, `!empleado` y ficha válida) dentro de un único bloque `return` mediante renderizado condicional.
 * **Cómo se ha comprobado:**
   * Verificando en el navegador y en las DevTools (`Application -> Local Storage` y `Cookies`) que el filtrado por categoría, el restablecimiento, la persistencia de preferencias y la navegación entre `/empleados` y `/empleados/:dni` (incluyendo DNI inexistente y servidor detenido) siguen funcionando exactamente igual tras la refactorización.
+
+
+
+  ## 16 de diciembre · Trabajo en clase
+
+* **Qué funciona:**
+  * **Refactorización previa tras revisión en clase:** Se han extraído las utilidades de cookies (`src/js/utilesCookies.js`) y de `localStorage` (`src/js/utilesLocalStorage.js`) fuera de `App.jsx`, se ha creado el componente independiente `FiltroEmpleado.jsx` y se ha unificado el retorno de `FichaEmpleado.jsx` en un único `return`.
+  * **Consulta de nóminas (`src/js/conexion.js` y `src/App.jsx`):** Se ha implementado `listarNominas()` apuntando a `http://localhost:3000/nominas`, normalizando el campo `dni` que relaciona la nómina con el empleado, su identificador (`id`) y los campos `periodo` e `importe`, gestionando los estados independientes de carga (`cargandoNominas`) y error (`errorNominas`).
+  * **Apartado «Nóminas» en la ficha (`src/components/FichaEmpleado.jsx` y `src/components/ListadoNominas.jsx`):** Debajo de los datos del empleado se filtran sus registros por `dni` mediante `filter()`. Si tiene nóminas se muestran a través de `ListadoNominas.jsx`, y si la carga finaliza sin errores pero no tiene registros se muestra «Este empleado no tiene nóminas».
+* **Cómo se ha probado:**
+  * Comprobando el recurso `/nominas` en JSON Server (`http://localhost:3000/nominas`) para verificar la estructura de campos.
+  * Navegando desde `/empleados` a la ficha de un empleado con nóminas, volviendo al listado y abriendo la ficha de otro empleado distinto (con y sin nóminas) para verificar que cada ficha muestra únicamente sus registros.
+  * Abriendo directamente la URL `/empleados/<dni>` en una pestaña nueva (simulando retardo en `conexion.js`) para confirmar que durante la espera aparece el estado de carga y que el mensaje «Este empleado no tiene nóminas» solo se muestra una vez finalizada la consulta correctamente.
+* **Qué queda pendiente:**
+  * Nada pendiente de los requisitos de la sesión de hoy.
